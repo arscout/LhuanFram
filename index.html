@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LhuanFarm - Masa Depan Pertanian Dimulai Dari Sini</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background-color: #fefaf5; }
+        .hero { background: linear-gradient(rgba(30,60,30,0.75), rgba(20,50,20,0.85)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); background-size: cover; background-position: center 30%; min-height: 85vh; display: flex; align-items: center; color: white; border-radius: 0 0 2rem 2rem; margin-bottom: 2rem; }
+        .hero-content h1 { font-size: 3.5rem; font-weight: 800; text-shadow: 2px 2px 12px rgba(0,0,0,0.3); }
+        .btn-custom-primary { background-color: #4caf50; border: none; padding: 12px 32px; font-weight: 600; border-radius: 40px; transition: 0.3s; color: white; }
+        .btn-custom-primary:hover { background-color: #2e7d32; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); color: white; }
+        .btn-outline-light-custom { border: 2px solid white; background: transparent; padding: 12px 32px; border-radius: 40px; font-weight: 600; transition: 0.3s; color: white; }
+        .btn-outline-light-custom:hover { background-color: white; color: #2e5c2e; transform: translateY(-3px); }
+        .card-hover { transition: 0.3s ease-in-out; border: none; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 30px rgba(0,0,0,0.1); }
+        .section-title { font-weight: 700; color: #2c5e2a; border-left: 6px solid #4caf50; padding-left: 18px; margin-bottom: 2rem; }
+        .category-box { background: white; border-radius: 1.2rem; padding: 1.8rem 1rem; text-align: center; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.05); height: 100%; }
+        .category-box:hover { background-color: #eef5ea; transform: scale(1.02); }
+        .list-edukasi { list-style: none; padding-left: 0; }
+        .list-edukasi li { margin-bottom: 1rem; font-weight: 500; background: white; padding: 12px 20px; border-radius: 60px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: 0.2s; cursor: pointer; }
+        .list-edukasi li i { color: #4caf50; margin-right: 12px; }
+        .list-edukasi li:hover { background-color: #e9f5e6; transform: translateX(5px); }
+        footer { background-color: #1e3a2f; color: #ddd; border-radius: 2rem 2rem 0 0; margin-top: 3rem; }
+        .footer-link { color: #ccc; text-decoration: none; transition: 0.2s; }
+        .footer-link:hover { color: #a5d6a7; padding-left: 5px; }
+        .navbar { background-color: rgba(255,255,245,0.96); backdrop-filter: blur(2px); box-shadow: 0 2px 15px rgba(0,0,0,0.05); padding: 1rem 0; }
+        .navbar-brand { font-weight: 800; font-size: 1.6rem; color: #2c5e2a; }
+        .nav-link { font-weight: 500; color: #2d4a22; margin: 0 0.2rem; }
+        .nav-link:hover, .nav-link.active { color: #4caf50; }
+        .btn-login { background: #4caf50; color: white; border-radius: 30px; padding: 6px 20px; font-weight: 500; border: none; }
+        .btn-login:hover { background: #2e7d32; color: white; }
+        .btn-outline-success-custom { border: 1px solid #4caf50; background: transparent; color: #4caf50; border-radius: 30px; padding: 6px 20px; font-weight: 500; }
+        .btn-outline-success-custom:hover { background: #4caf50; color: white; }
+        .berita-card .card-img-top { height: 200px; object-fit: cover; }
+        .badge-date { background-color: #e9ecef; color: #4a6741; font-size: 0.75rem; display: inline-block; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+        .quantity-selector { display: flex; align-items: center; gap: 15px; background: #f8f9fa; padding: 8px 15px; border-radius: 50px; width: fit-content; }
+        .quantity-btn { background: white; border: 1px solid #dee2e6; width: 36px; height: 36px; border-radius: 50%; font-weight: bold; font-size: 1.2rem; transition: 0.2s; }
+        .quantity-btn:hover { background: #4caf50; color: white; border-color: #4caf50; }
+        .cart-badge { background-color: #ff5722; color: white; border-radius: 50%; padding: 2px 6px; font-size: 11px; position: relative; top: -8px; right: 8px; }
+        .article-content img { max-width: 100%; border-radius: 1rem; margin: 1rem 0; }
+        .article-content p { line-height: 1.8; color: #2d3e2b; }
+        .article-content h4 { color: #2c5e2a; margin-top: 1.5rem; margin-bottom: 1rem; font-weight: 700; }
+        .category-hero { background: linear-gradient(135deg, #2c5e2a 0%, #4caf50 100%); border-radius: 1.5rem; padding: 3rem; color: white; margin-bottom: 2rem; }
+        .edukasi-hero { background: linear-gradient(135deg, #1e5631 0%, #4c9a2a 100%); border-radius: 1.5rem; padding: 2rem; color: white; margin-bottom: 2rem; }
+        .auth-card { border-radius: 1.5rem; overflow: hidden; box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
+        .auth-header { background: linear-gradient(135deg, #2c5e2a 0%, #4caf50 100%); padding: 2rem; text-align: center; color: white; }
+        @media (max-width: 768px) { .hero-content h1 { font-size: 2rem; } .hero { min-height: 65vh; } .category-hero, .edukasi-hero { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="?page=home"><i class="bi bi-flower2"></i> LhuanFarm</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="?page=home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="?page=home#berita-section">Berita</a></li>
+                <li class="nav-item"><a class="nav-link" href="?page=home#kategori-section">Kategori</a></li>
+                <li class="nav-item"><a class="nav-link" href="?page=home#edukasi-section">Edukasi</a></li>
+                <li class="nav-item"><a class="nav-link" href="?page=home#shop-section">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="?page=home#galeri-section">Galeri</a></li>
+            </ul>
+            <div class="d-flex align-items-center" id="navAuthButtons">
+                <button type="button" class="btn position-relative me-2" id="cartIconBtn" style="background: #e9f5e6; border-radius: 30px;">
+                    <i class="bi bi-cart-fill text-success fs-5"></i>
+                    <span id="cartCount" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div id="mainContent"></div>
+
+<!-- Modals -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-success text-white rounded-top-4 border-0">
+                <h5 class="modal-title fw-bold"><i class="bi bi-bag-check-fill"></i> Detail Produk</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center mb-3"><img id="modalProductImg" src="" class="img-fluid rounded-3" style="max-height: 180px;"></div>
+                <h4 id="modalProductName" class="fw-bold text-dark"></h4>
+                <p class="text-success fw-bold fs-4" id="modalProductPrice"></p>
+                <div class="mt-3">
+                    <label class="fw-semibold mb-2">Jumlah :</label>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" id="decreaseQty">-</button>
+                        <span id="productQuantity" class="fw-bold fs-5" style="min-width:40px;text-align:center;">1</span>
+                        <button class="quantity-btn" id="increaseQty">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 pb-4">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+                <button type="button" class="btn btn-success rounded-pill px-5" id="confirmAddToCart"><i class="bi bi-cart-plus"></i> Tambah ke Keranjang</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content rounded-4">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title"><i class="bi bi-cart-fill"></i> Keranjang Belanja</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="cartItemsList"><p class="text-muted text-center">Keranjang masih kosong</p></div>
+            <div class="modal-footer">
+                <div class="w-100 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Total: <span id="cartTotalPrice">Rp 0</span></span>
+                    <button class="btn btn-success rounded-pill px-4" id="checkoutBtn">Checkout <i class="bi bi-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header border-0"><h5 class="modal-title fw-bold">Konfirmasi Logout</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body text-center py-4"><i class="bi bi-box-arrow-right text-warning fs-1"></i><p class="mt-3">Apakah Anda yakin ingin keluar?</p></div>
+            <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-danger rounded-pill px-4" id="confirmLogoutBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-4"><h5 class="text-white fw-bold mb-3"><i class="bi bi-seedling-fill"></i> LhuanFarm</h5><p class="text-white-50">Pertanian modern untuk masa depan berkelanjutan.</p><p class="mb-0"><i class="bi bi-geo-alt-fill text-success"></i> <span class="text-white-50">Jalan Tani, Sambas</span></p></div>
+            <div class="col-md-2"><h6 class="text-white fw-semibold">Navigasi</h6><ul class="list-unstyled"><li class="mb-2"><a href="?page=home" class="footer-link">Home</a></li><li class="mb-2"><a href="?page=home#berita-section" class="footer-link">Berita</a></li><li class="mb-2"><a href="?page=home#shop-section" class="footer-link">Shop</a></li><li class="mb-2"><a href="?page=home#galeri-section" class="footer-link">Galeri</a></li></ul></div>
+            <div class="col-md-3"><h6 class="text-white fw-semibold">Ikutin Kami</h6><ul class="list-unstyled"><li class="mb-2"><i class="bi bi-envelope-fill me-2 text-success"></i> <a href="mailto:info@gmail.com" class="footer-link">info@gmail.com</a></li><li class="mb-2"><i class="bi bi-telephone-fill me-2 text-success"></i> <a href="tel:081234567890" class="footer-link">0812-3456-7890</a></li><li class="mb-2"><i class="bi bi-instagram me-2 text-success"></i> <a href="#" class="footer-link">@lhuanfarm.id</a></li></ul></div>
+            <div class="col-md-3"><h6 class="text-white fw-semibold">Langganan Newsletter</h6><div class="input-group"><input type="email" class="form-control form-control-sm bg-light border-0" placeholder="Email Anda"><button class="btn btn-success btn-sm" type="button">Kirim</button></div><p class="small text-white-50 mt-3">Dapatkan tips pertanian terbaru.</p></div>
+        </div>
+        <hr class="mt-4 opacity-25"><div class="text-center text-white-50 small">&copy; 2026 LhuanFarm. Masa Depan Pertanian Dimulai Dari Sini.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // ==================== AUTHENTICATION SYSTEM ====================
+    let currentUser = null;
+    
+    function loadUserSession() {
+        const savedUser = localStorage.getItem('lhuanfarm_user');
+        if (savedUser) { try { currentUser = JSON.parse(savedUser); } catch(e) { currentUser = null; } }
+        updateNavbarAuth();
+    }
+    
+    function saveUserSession(user) { localStorage.setItem('lhuanfarm_user', JSON.stringify(user)); currentUser = user; updateNavbarAuth(); }
+    function clearUserSession() { localStorage.removeItem('lhuanfarm_user'); currentUser = null; updateNavbarAuth(); }
+    
+    function updateNavbarAuth() {
+        const navContainer = document.getElementById('navAuthButtons');
+        if (!navContainer) return;
+        if (currentUser) {
+            navContainer.innerHTML = `
+                <button type="button" class="btn position-relative me-2" id="cartIconBtn" style="background:#e9f5e6;border-radius:30px;"><i class="bi bi-cart-fill text-success fs-5"></i><span id="cartCount" class="cart-badge">0</span></button>
+                <div class="dropdown"><button class="btn btn-success rounded-pill dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> ${currentUser.name.split(' ')[0]}</button>
+                <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="?page=profile"><i class="bi bi-person"></i> Profil Saya</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="#" id="logoutBtnNav"><i class="bi bi-box-arrow-right"></i> Logout</a></li></ul></div>
+            `;
+        } else {
+            navContainer.innerHTML = `
+                <button type="button" class="btn position-relative me-2" id="cartIconBtn" style="background:#e9f5e6;border-radius:30px;"><i class="bi bi-cart-fill text-success fs-5"></i><span id="cartCount" class="cart-badge">0</span></button>
+                <a href="?page=login" class="btn btn-outline-success-custom me-2">Login</a>
+                <a href="?page=register" class="btn btn-login">Daftar</a>
+            `;
+        }
+        const cartBtn = document.getElementById('cartIconBtn');
+        if (cartBtn) cartBtn.addEventListener('click', () => { renderCartModal(); cartModalObj.show(); });
+        const logoutBtn = document.getElementById('logoutBtnNav');
+        if (logoutBtn) logoutBtn.addEventListener('click', (e) => { e.preventDefault(); new bootstrap.Modal(document.getElementById('logoutModal')).show(); });
+    }
+    
+    function registerUser(name, email, password) {
+        const users = JSON.parse(localStorage.getItem('lhuanfarm_users') || '[]');
+        if (users.find(u => u.email === email)) { Swal.fire({ title: 'Gagal!', text: 'Email sudah terdaftar!', icon: 'error' }); return false; }
+        users.push({ id: Date.now(), name, email, password, createdAt: new Date().toISOString() });
+        localStorage.setItem('lhuanfarm_users', JSON.stringify(users));
+        return true;
+    }
+    
+    function loginUser(email, password) {
+        const users = JSON.parse(localStorage.getItem('lhuanfarm_users') || '[]');
+        const user = users.find(u => u.email === email && u.password === password);
+        if (user) { saveUserSession({ id: user.id, name: user.name, email: user.email }); return true; }
+        return false;
+    }
+    
+    // ==================== DATA LENGKAP ====================
+    const beritaData = {
+        1: { title: "Saat Paceklik, Panen Padi di Karawang Melimpah", date: "April 2026", image: "https://static.republika.co.id/uploads/images/inpicture_slide/panen-padi-di-karawang-jawa-barat-ahad-17-12-_171217204501-729.jpg", content: `<p>Kabupaten Karawang, Jawa Barat, yang dikenal sebagai lumbung padi nasional, kembali menunjukkan keunggulannya. Di tengah musim paceklik yang melanda sejumlah daerah, para petani di Karawang justru menikmati panen raya yang melimpah.</p><p>Kepala Dinas Pertanian Karawang, Dr. Slamet Riyadi, mengungkapkan bahwa keberhasilan ini tidak lepas dari penerapan teknologi modern dan sistem irigasi yang baik. "Kami telah mengimplementasikan sistem tanam terintegrasi dan penggunaan bibit unggul sejak awal musim," ujarnya.</p><p>Hasil panen kali ini mencapai rata-rata 8 ton per hektar, meningkat 20% dibandingkan periode yang sama tahun lalu. Petani setempat mengaku sangat terbantu dengan pendampingan dari dinas pertanian dan ketersediaan pupuk bersubsidi.</p><img src="https://static.republika.co.id/uploads/images/inpicture_slide/panen-padi-di-karawang-jawa-barat-ahad-17-12-_171217204501-729.jpg" alt="Panen Padi"><p>Ke depan, Karawang menargetkan swasembada beras dan menjadi contoh bagi daerah lain dalam mengelola pertanian modern yang adaptif terhadap perubahan iklim.</p>` },
+        2: { title: "Cara Menanam Tomat di Sawah agar Panennya Banyak", date: "Maret 2026", image: "63cf285552dcf.jpg", content: `<p>Tomat merupakan komoditas sayuran yang memiliki nilai ekonomi tinggi. Permintaan pasar yang terus meningkat membuat budidaya tomat menjadi prospek bisnis yang menjanjikan bagi petani.</p><p><strong>1. Pemilihan Bibit Unggul</strong><br>Gunakan bibit tomat varietas unggul yang tahan hama dan penyakit, seperti varietas Tymoti atau Mirah. Rendam bibit dalam air hangat selama 15 menit sebelum disemai.</p><p><strong>2. Pengolahan Lahan</strong><br>Lahan sawah perlu dibajak dan dibuat bedengan dengan lebar 100-120 cm. Berikan pupuk dasar berupa pupuk kandang 20 ton per hektar seminggu sebelum tanam.</p><p><strong>3. Sistem Irigasi yang Tepat</strong><br>Gunakan sistem irigasi tetes untuk menjaga kelembaban tanah tetap stabil. Tomat membutuhkan air yang cukup namun tidak boleh tergenang.</p><p><strong>4. Pemupukan Berimbang</strong><br>Berikan pupuk NPK 16-16-16 dengan dosis 200 kg/hektar pada minggu ke-2 dan ke-4 setelah tanam. Tambahkan pupuk organik cair setiap 10 hari sekali.</p><p><strong>5. Pengendalian Hama</strong><br>Gunakan perangkap kuning untuk mengendalikan kutu kebul, dan aplikasikan pestisida nabati secara rutin untuk mencegah serangan hama.</p><img src="https://img.inews.co.id/media/822/files/inews_new/2023/01/21/63cf285552dcf.jpg" alt="Panen Tomat"><p>Dengan menerapkan teknik-teknik di atas, petani dapat memanen tomat sebanyak 30-40 ton per hektar dalam satu musim tanam.</p>` },
+        3: { title: "Sejarah Perkebunan Kopi di Indonesia Sejak Abad ke-17", date: "Sejarah", image: "858579_720.jpg", content: `<p>Indonesia memiliki sejarah panjang dalam perkebunan kopi yang dimulai sejak abad ke-17. Kopi pertama kali diperkenalkan oleh Belanda pada tahun 1696, ketika Gubernur Jenderal VOC, Willem van Outhoorn, mendatangkan bibit kopi arabika dari Malabar, India.</p><p>Bibit tersebut ditanam di Kedawung, dekat Batavia (sekarang Jakarta). Namun, tanaman ini gagal karena banjir. Upaya kedua dilakukan pada 1699 dengan mendatangkan bibit baru, dan akhirnya berhasil. Perkebunan kopi kemudian menyebar ke berbagai daerah seperti Jawa Barat, Sumatera, Sulawesi, dan Bali.</p><p>Pada abad ke-18, Indonesia menjadi produsen kopi terbesar di dunia. Sistem tanam paksa (cultuurstelsel) yang diterapkan Belanda mewajibkan petani menanam kopi untuk diekspor ke Eropa. Kebijakan ini membawa keuntungan besar bagi Belanda, namun juga menimbulkan penderitaan bagi petani lokal.</p><img src="https://asset.kompas.com/crops/L2DUe7eFiy5wYoxcYcd3Hjt0Qgo=/0x0:720x480/750x500/data/photo/2024/07/27/66a4c3a0e70fe.jpg" alt="Kebun Kopi"><p>Saat ini, Indonesia terkenal dengan berbagai kopi spesialti seperti Kopi Gayo (Aceh), Kopi Mandailing (Sumatera Utara), Kopi Toraja (Sulawesi Selatan), Kopi Kintamani (Bali), dan Kopi Jawa. Setiap daerah memiliki cita rasa unik yang diakui dunia.</p><p>Perkebunan kopi Indonesia kini dikelola secara modern dan berkelanjutan, dengan banyak petani yang menerapkan sistem organik dan fair trade.</p>` }
+    };
+    
+    const kategoriData = {
+        padi: { title: "Padi", icon: "0d26dd57015b0693aeedf39a80157490-removebg-preview.png", description: "Padi adalah tanaman pangan utama yang menjadi sumber karbohidrat bagi sebagian besar penduduk Indonesia. Budidaya padi yang baik menghasilkan beras berkualitas tinggi.", content: `<p>Padi (Oryza sativa) merupakan komoditas strategis di Indonesia. Tanaman ini sudah dibudidayakan sejak ribuan tahun lalu dan menjadi makanan pokok masyarakat.</p><h4>Jenis-Jenis Padi Unggul</h4><p>Beberapa varietas padi unggul yang sering ditanam petani antara lain: Ciherang, IR64, Inpari, dan Mekongga. Masing-masing memiliki keunggulan seperti tahan hama atau produktivitas tinggi.</p><h4>Teknik Budidaya Modern</h4><p>Sistem tanam Jajar Legowo (Jarwo) terbukti meningkatkan produktivitas hingga 30%. Sistem ini mengatur jarak tanam sehingga sirkulasi udara dan sinar matahari lebih optimal.</p><img src="https://static.republika.co.id/uploads/images/inpicture_slide/panen-padi-di-karawang-jawa-barat-ahad-17-12-_171217204501-729.jpg" alt="Sawah Padi"><h4>Manfaat Padi</h4><p>Selain sebagai sumber karbohidrat, padi juga dapat diolah menjadi berbagai produk seperti tepung beras, dedak untuk pakan ternak, serta jerami untuk pupuk organik.</p><h4>Peluang Bisnis</h4><p>Bisnis beras organik kini semakin diminati. Petani dapat menjual beras dengan harga premium jika menerapkan pertanian organik bersertifikat.</p>` },
+        sayuran: { title: "Sayuran", icon: "8b95f06c7fc5909cb9f6b140232a4d7e-removebg-preview.png", description: "Sayuran adalah sumber vitamin, mineral, dan serat yang penting bagi kesehatan. Budidaya sayuran modern menjamin kualitas dan keamanan pangan.", content: `<p>Sayuran merupakan komoditas hortikultura yang memiliki nilai ekonomi tinggi. Permintaan pasar akan sayuran segar terus meningkat seiring kesadaran masyarakat akan pola hidup sehat.</p><h4>Jenis Sayuran Populer</h4><p>Sayuran yang banyak dibudidayakan di Indonesia antara lain: kangkung, bayam, sawi, cabai, tomat, terong, buncis, dan mentimun. Masing-masing memiliki teknik budidaya spesifik.</p><h4>Teknik Hidroponik</h4><p>Sistem hidroponik memungkinkan budidaya sayuran tanpa tanah. Metode ini cocok untuk lahan terbatas dan menghasilkan sayuran yang lebih bersih serta bebas pestisida.</p><img src="https://img.inews.co.id/media/822/files/inews_new/2023/01/21/63cf285552dcf.jpg" alt="Panen Tomat"><h4>Manfaat Sayuran</h4><p>Sayuran kaya akan antioksidan yang dapat mencegah berbagai penyakit degeneratif. Konsumsi sayuran secara rutin juga membantu menjaga berat badan ideal.</p>` },
+        buah: { title: "Buah", icon: "ee7ae175ecd715a118428391645b4cb8-removebg-preview.png", description: "Buah-buahan segar kaya akan vitamin dan antioksidan. Indonesia memiliki beragam buah tropis yang diminati pasar lokal maupun internasional.", content: `<p>Indonesia adalah surga buah tropis. Keanekaragaman hayati menghasilkan berbagai jenis buah unggul seperti mangga, durian, rambutan, salak, dan jeruk.</p><h4>Buah Unggulan Indonesia</h4><p>Durian asal Indonesia seperti Durian Montong dan Durian Petruk terkenal dengan cita rasanya yang lezat. Mangga Arumanis dan Mangga Gedong Gincu juga sangat populer.</p><h4>Teknik Budidaya Buah</h4><p>Budidaya buah memerlukan perawatan intensif. Pemangkasan rutin, pemupukan berimbang, dan pengendalian hama terpadu sangat penting untuk menghasilkan buah berkualitas.</p><img src="https://asset.kompas.com/crops/L2DUe7eFiy5wYoxcYcd3Hjt0Qgo=/0x0:720x480/750x500/data/photo/2024/07/27/66a4c3a0e70fe.jpg" alt="Kebun Buah"><h4>Peluang Ekspor</h4><p>Buah-buahan Indonesia seperti manggis, pisang, dan nanas memiliki pasar ekspor yang luas ke negara-negara Asia, Timur Tengah, dan Eropa.</p>` },
+        jagung: { title: "Jagung", icon: "1c6635e8494ecfb2055be7a8901b7ef6-removebg-preview (1).png", description: "Jagung adalah tanaman pangan serbaguna. Selain untuk konsumsi langsung, jagung juga menjadi bahan baku pakan ternak dan industri pangan.", content: `<p>Jagung (Zea mays) merupakan komoditas pangan penting kedua setelah padi. Tanaman ini memiliki banyak manfaat dan nilai ekonomi yang tinggi.</p><h4>Varietas Jagung</h4><p>Jagung hibrida seperti NK, Bisi, dan Pertiwi memiliki produktivitas tinggi hingga 10-12 ton per hektar. Jagung manis juga banyak dibudidayakan untuk konsumsi segar.</p><h4>Manfaat Jagung</h4><p>Jagung dapat diolah menjadi berbagai produk seperti tepung maizena, minyak jagung, sirup glukosa, dan pakan ternak. Jagung juga kaya akan serat dan antioksidan.</p><img src="https://pngimg.com/uploads/corn/corn_PNG10528.png" alt="Jagung"><h4>Peluang Bisnis</h4><p>Bisnis jagung sangat prospektif mengingat permintaan dari industri pakan ternak terus meningkat. Petani dapat menjual jagung pipilan kering dengan harga yang menguntungkan.</p>` }
+    };
+    
+    const edukasiData = {
+        "cara-sukses-menanam-cabai": { title: "Cara Sukses Menanam Cabai", icon: "bi-check-circle-fill", description: "Panduan lengkap budidaya cabai mulai dari pemilihan bibit hingga panen melimpah.", content: `<p>Cabai merupakan komoditas hortikultura yang memiliki nilai ekonomi tinggi dan permintaan pasar yang stabil sepanjang tahun. Berikut panduan sukses menanam cabai:</p><h4>1. Pemilihan Bibit Unggul</h4><p>Pilih varietas cabai yang sesuai dengan kondisi lahan dan iklim setempat. Varietas unggul seperti cabai rawit lokal, cabai keriting, atau cabai besar memiliki ketahanan terhadap hama dan penyakit. Gunakan bibit bersertifikat dari sumber terpercaya.</p><h4>2. Persiapan Lahan</h4><p>Lahan harus diolah dengan baik, dibajak atau dicangkul sedalam 30-40 cm. Buat bedengan dengan lebar 100-120 cm dan tinggi 30-40 cm. Berikan pupuk dasar berupa pupuk kandang 20-30 ton per hektar seminggu sebelum tanam.</p><h4>3. Penanaman</h4><p>Buat lubang tanam dengan jarak 60x70 cm untuk cabai besar atau 50x60 cm untuk cabai rawit. Tanam bibit saat berumur 3-4 minggu atau memiliki 4-5 daun. Waktu tanam terbaik adalah awal musim hujan.</p><h4>4. Pemupukan Berimbang</h4><p>Berikan pupuk NPK dengan dosis 200-300 kg/hectare. Pupuk diberikan pada minggu ke-2, ke-4, dan ke-6 setelah tanam. Tambahkan pupuk organik cair setiap 10-14 hari sekali untuk meningkatkan kualitas buah.</p><h4>5. Pengairan dan Perawatan</h4><p>Cabai membutuhkan air yang cukup tetapi tidak boleh tergenang. Gunakan sistem irigasi tetes atau selang untuk menjaga kelembaban tanah. Lakukan penyiangan gulma secara rutin dan pemangkasan cabang tidak produktif.</p><h4>6. Pengendalian Hama dan Penyakit</h4><p>Hama umum: kutu kebul, thrips, dan ulat grayak. Gunakan pestisida nabati seperti ekstrak daun mimba atau tembakau. Penyakit umum: layu fusarium dan antraknosa. Lakukan rotasi tanaman dan sanitasi lahan.</p><h4>7. Panen dan Pascapanen</h4><p>Cabai siap panen pada umur 75-100 hari setelah tanam. Panen dilakukan setiap 5-7 hari sekali. Sortir cabai berdasarkan ukuran dan kualitas, lalu kemas dalam karung bersih untuk pemasaran.</p><p>Dengan perawatan intensif, produktivitas cabai dapat mencapai 10-15 ton per hektar.</p>` },
+        "teknologi-irigasi-tetes-terbaru": { title: "Teknologi Irigasi Tetes Terbaru", icon: "bi-droplet-fill", description: "Sistem irigasi hemat air yang meningkatkan efisiensi pertanian hingga 50%.", content: `<p>Irigasi tetes (drip irrigation) adalah metode pemberian air secara perlahan langsung ke zona akar tanaman. Teknologi ini terbukti menghemat air hingga 50% dibandingkan irigasi konvensional.</p><h4>Komponen Sistem Irigasi Tetes</h4><p>Sistem irigasi tetes terdiri dari: pompa air, filter, pipa utama, pipa lateral, dan emitter (dripper). Filter sangat penting untuk mencegah penyumbatan pada emitter.</p><h4>Jenis Emitter</h4><p>1. Emitter inline (terpasang di dalam pipa)<br>2. Emitter online (terpasang di luar pipa)<br>3. Pita tetes (drip tape) - ekonomis untuk skala besar</p><h4>Keunggulan Irigasi Tetes</h4><p>- Menghemat air hingga 50-70%<br>- Mengurangi pertumbuhan gulma<br>- Mencegah penyakit akibat kelembaban berlebih<br>- Pemupukan lebih efisien melalui sistem fertigasi<br>- Dapat diotomatisasi dengan timer</p><h4>Pemasangan dan Perawatan</h4><p>Pasang pipa utama sejajar dengan bedengan. Jarak antar emitter 30-50 cm tergantung jenis tanaman. Lakukan flushing secara rutin untuk membersihkan endapan. Periksa tekanan air secara berkala.</p><h4>Biaya dan Efisiensi</h4><p>Investasi awal untuk sistem irigasi tetes berkisar Rp 5-15 juta per hektar. Namun dengan penghematan air dan pupuk, investasi dapat kembali dalam 1-2 musim tanam.</p><p>Teknologi ini sangat cocok untuk daerah kering dan tanaman bernilai tinggi seperti cabai, tomat, melon, dan stroberi.</p>` },
+        "tips-mengatasi-hama-penyakit": { title: "Tips Mengatasi Hama & Penyakit", icon: "bi-bug-fill", description: "Solusi organik dan alami untuk melindungi tanaman dari serangan hama dan penyakit.", content: `<p>Hama dan penyakit merupakan ancaman utama dalam budidaya tanaman. Pengendalian terpadu (PHT) adalah pendekatan terbaik untuk mengatasi masalah ini secara berkelanjutan.</p><h4>Hama Umum dan Pengendaliannya</h4><p><strong>1. Ulat Grayak (Spodoptera litura)</strong><br>Gejala: daun berlubang tidak beraturan. Pengendalian: gunakan perangkap feromon, aplikasi Bt (Bacillus thuringiensis), atau ekstrak daun sirsak.</p><p><strong>2. Kutu Daun (Aphid)</strong><br>Gejala: daun keriting dan menguning. Pengendalian: semprot air sabun, tanam tanaman perangkap seperti jagung, atau gunakan predator alami kepik.</p><p><strong>3. Thrips</strong><br>Gejala: daun mengkilap keperakan. Pengendalian: gunakan perangkap kuning, semprot ekstrak bawang putih, atau minyak nimba.</p><h4>Penyakit Umum dan Pengendaliannya</h4><p><strong>1. Layu Fusarium</strong><br>Gejala: layu tiba-tiba dan menguning. Pengendalian: gunakan bibit tahan, rotasi tanaman, aplikasi trichoderma.</p><p><strong>2. Antraknosa (Patek)</strong><br>Gejala: bercak hitam pada buah. Pengendalian: sanitasi lahan, semprot fungisida nabati seperti ekstrak kunyit.</p><p><strong>3. Embun Tepung</strong><br>Gejala: bercak putih seperti tepung. Pengendalian: semprot larutan baking soda, jaga sirkulasi udara.</p><h4>Pestisida Nabati yang Efektif</h4><p>- Ekstrak Daun Mimba: untuk ulat dan kutu<br>- Ekstrak Bawang Putih: untuk jamur dan bakteri<br>- Ekstrak Tembakau: untuk thrips dan kutu kebul<br>- Ekstrak Pepaya: untuk ulat dan belalang</p><p>Cara membuat: haluskan 1 kg bahan, rendam dalam 10 liter air selama 24 jam, saring, lalu semprotkan ke tanaman setiap 3-5 hari.</p><h4>Tips Pencegahan</h4><p>- Tanam varietas tahan hama/penyakit<br>- Lakukan rotasi tanaman setiap musim<br>- Jaga kebersihan lahan dari gulma<br>- Berikan pupuk berimbang untuk meningkatkan ketahanan tanaman<br>- Tanam tanaman refugia untuk menarik musuh alami</p>` },
+        "manfaat-pupuk-organik": { title: "Manfaat Pupuk Organik", icon: "bi-flower1", description: "Pupuk alami yang meningkatkan kesuburan tanah dan hasil panen secara berkelanjutan.", content: `<p>Pupuk organik adalah pupuk yang berasal dari bahan alami seperti kotoran hewan, sisa tanaman, atau kompos. Penggunaan pupuk organik semakin penting dalam pertanian berkelanjutan.</p><h4>Jenis-Jenis Pupuk Organik</h4><p><strong>1. Pupuk Kandang</strong><br> Berasal dari kotoran hewan (sapi, kambing, ayam). Kaya akan unsur hara makro dan mikro. Pupuk ayam memiliki kandungan N dan P tertinggi, tetapi harus dikomposkan terlebih dahulu.</p><p><strong>2. Kompos</strong><br>Dari sisa tanaman, daun, dan sampah organik. Memperbaiki struktur tanah dan meningkatkan aktivitas mikroorganisme tanah.</p><p><strong>3. Pupuk Hijau</strong><br>Tanaman seperti lamtoro atau kacang-kacangan yang dibenamkan ke tanah. Kaya akan nitrogen dan bahan organik.</p><p><strong>4. Pupuk Organik Cair (POC)</strong><br>Dari fermentasi bahan organik. Cepat diserap tanaman dan bisa diaplikasikan melalui daun.</p><h4>Manfaat Pupuk Organik</h4><p><strong>1. Memperbaiki Struktur Tanah</strong><br>Bahan organik meningkatkan porositas tanah, aerasi, dan kemampuan menahan air. Tanah menjadi lebih gembur dan tidak mudah padat.</p><p><strong>2. Meningkatkan Aktivitas Mikroba</strong><br>Pupuk organik menjadi makanan bagi mikroorganisme tanah yang bermanfaat untuk dekomposisi dan ketersediaan hara.</p><p><strong>3. Menyediakan Hara Lengkap</strong><br>Mengandung unsur hara makro (N, P, K, Ca, Mg, S) dan mikro (Fe, Mn, Cu, Zn, B) dalam jumlah seimbang.</p><p><strong>4. Ramah Lingkungan</strong><br>Tidak mencemari air tanah dan udara. Mengurangi ketergantungan pada pupuk kimia yang mahal.</p><p><strong>5. Meningkatkan Kualitas Hasil Panen</strong><br>Tanaman yang dipupuk organik memiliki rasa lebih manis, aroma lebih kuat, dan daya simpan lebih lama.</p><h4>Dosis dan Aplikasi</h4><p>- Pupuk kandang: 10-20 ton/hektar, diberikan saat olah tanah<br>- Kompos: 5-10 ton/hektar<br>- Pupuk organik cair: 2-5 liter/hektar, semprot setiap 7-14 hari</p><p>Kombinasikan pupuk organik dengan pupuk hayati (biofertilizer) untuk hasil optimal.</p>` }
+    };
+    
+    // ==================== RENDER FUNCTIONS ====================
+    function renderHomePage() {
+        let edukasiList = '';
+        for (const [key, val] of Object.entries(edukasiData)) {
+            edukasiList += `<li data-edukasi="${key}"><i class="bi ${val.icon}"></i> ${val.title} <i class="bi bi-arrow-right-circle float-end text-success"></i></li>`;
+        }
+        return `<div class="container">
+            <section id="home" class="hero"><div class="container hero-content"><div class="row"><div class="col-lg-8"><h1 class="display-3 fw-bold">Masa Depan Pertanian <br>Dimulai Dari Sini</h1><p class="lead mt-3 mb-4">Teknologi modern, edukasi, dan komunitas petani handal untuk panen berkelanjutan.</p><div class="d-flex gap-3"><a href="#kategori-section" class="btn btn-custom-primary">Jelajahi Sekarang <i class="bi bi-arrow-right-short"></i></a><a href="#berita-section" class="btn btn-outline-light-custom">Lihat Berita</a></div></div></div></div></section>
+            <section id="berita-section" class="my-5 pt-3"><div class="d-flex justify-content-between"><h2 class="section-title">BERITA TERBARU</h2><a href="#" class="text-success">Lihat Semua <i class="bi bi-chevron-right"></i></a></div><div class="row g-4 mt-2">${Object.entries(beritaData).map(([id, b]) => `<div class="col-md-4"><div class="card card-hover h-100 berita-card"><img src="${b.image}" class="card-img-top"><div class="card-body"><span class="badge-date"><i class="bi bi-calendar3"></i> ${b.date}</span><h5 class="card-title fw-bold">${b.title}</h5><p class="card-text text-muted">${b.content.substring(0, 100)}...</p><a href="?page=berita&id=${id}" class="text-success fw-semibold text-decoration-none">Baca Selengkapnya <i class="bi bi-arrow-right-circle"></i></a></div></div></div>`).join('')}</div></section>
+            <section id="kategori-section" class="my-5 pt-3"><h2 class="section-title">Kategori Pertanian</h2><div class="row g-4">${Object.entries(kategoriData).map(([key, val]) => `<div class="col-md-3 col-6"><div class="category-box"><img src="${val.icon}" width="80" class="mb-2"><h4 class="mt-3 fw-semibold">${val.title}</h4><a href="?page=kategori&cat=${key}" class="text-success text-decoration-none">Baca Selengkapnya <i class="bi bi-arrow-right-short"></i></a></div></div>`).join('')}</div></section>
+            <section id="edukasi-section" class="my-5 pt-3"><div class="row align-items-center"><div class="col-lg-5"><h2 class="section-title">Tips & Edukasi</h2><ul class="list-edukasi">${edukasiList}</ul><a href="?page=edukasi&id=all" class="btn btn-outline-success rounded-pill px-4">Lihat Semua Edukasi <i class="bi bi-journal-bookmark-fill"></i></a></div><div class="col-lg-7 mt-4 mt-lg-0"><div class="bg-white p-4 rounded-4 shadow-sm"><div class="d-flex align-items-center mb-3"><i class="bi bi-lightbulb-fill" style="font-size:2rem;color:#ffb74d;"></i><h5 class="mb-0 ms-3 fw-bold">Rekomendasi Musim Tanam</h5></div><p class="text-muted">Dapatkan panduan lengkap mengenai pola tanam sesuai iklim, serta teknik pertanian presisi untuk meningkatkan hasil panen hingga 40%.</p><div class="progress mb-2" style="height:8px;"><div class="progress-bar bg-success" style="width:75%"></div></div><p class="small text-secondary">Materi baru: Sistem Tanam Terintegrasi</p></div></div></div></section>
+            <section id="shop-section" class="my-5 pt-3"><h2 class="section-title">Toko Pertanian <i class="bi bi-cart3"></i></h2><div class="row g-4">${[
+                {n:"HOME MADE CUTLERY",p:19000,i:"ff8704c79f532573cac984987cca890a.jpg"},
+                {n:"Keripik Bahagia",p:15000,i:"https://cf.shopee.co.id/file/id-11134207-82251-mgaeoofnn2mg24@resize_w900_nl.webp"},
+                {n:"Keripik Pisang",p:19000,i:"302f24a0ce01fe2f8e0eebdd12564580.jpg"},
+                {n:"Kacang",p:15000,i:"44ea7ab796f7706ae8b304e23a6023e2.jpg"}
+            ].map(p => `<div class="col-md-3 col-6"><div class="card card-hover border-0 text-center p-3"><img src="${p.i}" class="rounded-3 img-fluid" style="height:150px;object-fit:contain"><div class="card-body"><h6 class="fw-bold">${p.n}</h6><p class="text-success fw-bold">Rp ${p.p.toLocaleString()}</p><button class="btn btn-sm btn-success rounded-pill btn-buy-now" data-name="${p.n}" data-price="${p.p}" data-img="${p.i}">Beli Sekarang</button></div></div></div>`).join('')}</div></section>
+            <section id="galeri-section" class="my-5 pt-3"><h2 class="section-title">Galeri Foto & Video</h2><div class="row g-3"><div class="col-md-3 col-6"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=300&h=200&q=80" class="img-fluid rounded-4 shadow-sm" style="height:180px;width:100%;object-fit:cover"></div><div class="col-md-3 col-6"><img src="7af4325acc90e04370531c1182c51338.jpg" class="img-fluid rounded-4 shadow-sm" style="height:180px;width:100%;object-fit:cover"></div><div class="col-md-3 col-6"><img src="12261af7aad2da6c91bae56db7031c66.jpg" class="img-fluid rounded-4 shadow-sm" style="height:180px;width:100%;object-fit:cover"></div><div class="col-md-3 col-6"><div class="position-relative rounded-4 overflow-hidden shadow-sm" style="height:180px;"><img src="bc5e0705b45261d8c5a01ba59030591c.jpg" class="w-100 h-100" style="object-fit:cover"><div class="position-absolute top-50 start-50 translate-middle"><i class="bi bi-play-circle-fill text-white fs-1" style="opacity:0.9;"></i></div></div><p class="text-center small mt-2 fw-semibold">Video: Teknik Menanam Modern</p></div></div></section>
+        </div>`;
+    }
+    
+    function renderLoginPage() { if(currentUser){ window.location.href='?page=home'; return ''; } return `<div class="container py-5"><div class="row justify-content-center"><div class="col-md-6 col-lg-5"><div class="card auth-card border-0"><div class="auth-header"><i class="bi bi-box-arrow-in-right fs-1"></i><h2 class="fw-bold mt-2">Login</h2><p class="mb-0">Selamat datang kembali di LhuanFarm</p></div><div class="card-body p-4 p-lg-5"><form id="loginForm"><div class="mb-3"><label class="form-label fw-semibold">Email</label><div class="input-group"><span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span><input type="email" class="form-control border-start-0" id="loginEmail" placeholder="contoh@email.com" required></div></div><div class="mb-4"><label class="form-label fw-semibold">Password</label><div class="input-group"><span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span><input type="password" class="form-control border-start-0" id="loginPassword" placeholder="********" required></div></div><button type="submit" class="btn btn-success w-100 py-2 rounded-pill fw-semibold">Login Sekarang</button></form><div class="text-center mt-4"><p class="text-muted">Belum punya akun? <a href="?page=register" class="text-success fw-semibold text-decoration-none">Daftar Sekarang</a></p></div></div></div></div></div></div>`; }
+    function renderRegisterPage() { if(currentUser){ window.location.href='?page=home'; return ''; } return `<div class="container py-5"><div class="row justify-content-center"><div class="col-md-6 col-lg-5"><div class="card auth-card border-0"><div class="auth-header"><i class="bi bi-person-plus fs-1"></i><h2 class="fw-bold mt-2">Daftar Akun</h2><p class="mb-0">Bergabunglah dengan komunitas petani modern</p></div><div class="card-body p-4 p-lg-5"><form id="registerForm"><div class="mb-3"><label class="form-label fw-semibold">Nama Lengkap</label><div class="input-group"><span class="input-group-text bg-light border-end-0"><i class="bi bi-person"></i></span><input type="text" class="form-control border-start-0" id="regName" placeholder="Nama Anda" required></div></div><div class="mb-3"><label class="form-label fw-semibold">Email</label><div class="input-group"><span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span><input type="email" class="form-control border-start-0" id="regEmail" placeholder="contoh@email.com" required></div></div><div class="mb-3"><label class="form-label fw-semibold">Password</label><div class="input-group"><span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span><input type="password" class="form-control border-start-0" id="regPassword" placeholder="Minimal 6 karakter" required></div></div><div class="mb-4"><label class="form-label fw-semibold">Konfirmasi Password</label><div class="input-group"><span class="input-group-text bg-light border-end-0"><i class="bi bi-lock-fill"></i></span><input type="password" class="form-control border-start-0" id="regConfirmPassword" placeholder="Ketik ulang password" required></div></div><button type="submit" class="btn btn-success w-100 py-2 rounded-pill fw-semibold">Daftar Sekarang</button></form><div class="text-center mt-4"><p class="text-muted">Sudah punya akun? <a href="?page=login" class="text-success fw-semibold text-decoration-none">Login di sini</a></p></div></div></div></div></div></div>`; }
+    function renderProfilePage() { if(!currentUser){ window.location.href='?page=login'; return ''; } return `<div class="container py-5"><div class="row justify-content-center"><div class="col-md-8 col-lg-6"><div class="card auth-card border-0"><div class="auth-header"><i class="bi bi-person-circle fs-1"></i><h2 class="fw-bold mt-2">Profil Saya</h2><p class="mb-0">Informasi akun Anda</p></div><div class="card-body p-4 p-lg-5"><div class="text-center mb-4"><div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3"><i class="bi bi-person fs-1 text-success"></i></div></div><table class="table table-borderless"><tr><td class="fw-semibold text-secondary">Nama Lengkap</td><td class="text-dark">: ${currentUser.name}</td></tr><tr><td class="fw-semibold text-secondary">Email</td><td class="text-dark">: ${currentUser.email}</td></tr><tr><td class="fw-semibold text-secondary">ID Member</td><td class="text-dark">: #${currentUser.id}</td></tr><tr><td class="fw-semibold text-secondary">Bergabung Sejak</td><td class="text-dark">: ${new Date().toLocaleDateString('id-ID')}</td></tr></table><hr><div class="d-grid gap-2"><a href="?page=home" class="btn btn-outline-success rounded-pill"><i class="bi bi-house"></i> Kembali ke Beranda</a><button class="btn btn-danger rounded-pill" id="profileLogoutBtn"><i class="bi bi-box-arrow-right"></i> Logout Akun</button></div></div></div></div></div></div>`; }
+    function renderBeritaPage(id) { const b = beritaData[id]; if(!b) return `<div class="container py-5"><div class="alert alert-danger">Berita tidak ditemukan</div><a href="?page=home" class="btn btn-success">Kembali</a></div>`; return `<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8"><div class="card border-0 shadow-sm rounded-4 overflow-hidden"><img src="${b.image}" class="card-img-top" style="height:400px;object-fit:cover"><div class="card-body p-4 p-lg-5"><div class="mb-3"><span class="badge bg-success">${b.date}</span></div><h1 class="card-title fw-bold mb-4" style="color:#2c5e2a;">${b.title}</h1><div class="article-content">${b.content}</div><hr><a href="?page=home#berita-section" class="btn btn-outline-success rounded-pill"><i class="bi bi-arrow-left"></i> Kembali ke Berita</a></div></div></div></div></div>`; }
+    function renderKategoriPage(cat) { const k = kategoriData[cat]; if(!k) return `<div class="container py-5"><div class="alert alert-danger">Kategori tidak ditemukan</div><a href="?page=home" class="btn btn-success">Kembali</a></div>`; return `<div class="container py-5"><div class="category-hero text-center"><img src="${k.icon}" width="100" class="mb-3" style="filter:brightness(0) invert(1)"><h1 class="display-5 fw-bold">${k.title}</h1><p class="lead mt-3">${k.description}</p></div><div class="row justify-content-center"><div class="col-lg-10"><div class="card border-0 shadow-sm rounded-4 overflow-hidden"><div class="card-body p-4 p-lg-5"><div class="article-content">${k.content}</div><hr><a href="?page=home#kategori-section" class="btn btn-outline-success rounded-pill"><i class="bi bi-arrow-left"></i> Kembali ke Kategori</a></div></div></div></div></div>`; }
+    function renderEdukasiPage(id) { if(id==='all'){ let html=`<div class="container py-5"><div class="edukasi-hero text-center"><i class="bi bi-journal-bookmark-fill fs-1"></i><h1 class="display-5 fw-bold mt-3">Pusat Edukasi Pertanian</h1><p class="lead">Temukan berbagai tips dan panduan lengkap untuk pertanian modern</p></div><div class="row g-4">`; for(const [key,val] of Object.entries(edukasiData)){ html+=`<div class="col-md-6"><div class="card card-hover h-100"><div class="card-body p-4"><i class="bi ${val.icon} fs-1 text-success"></i><h4 class="fw-bold mt-3">${val.title}</h4><p class="text-muted">${val.description}</p><a href="?page=edukasi&id=${key}" class="btn btn-outline-success rounded-pill">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a></div></div></div>`; } html+=`</div><div class="mt-4"><a href="?page=home#edukasi-section" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-arrow-left"></i> Kembali ke Home</a></div></div>`; return html; } const e = edukasiData[id]; if(!e) return `<div class="container py-5"><div class="alert alert-danger">Edukasi tidak ditemukan</div><a href="?page=home" class="btn btn-success">Kembali</a></div>`; return `<div class="container py-5"><div class="edukasi-hero text-center"><i class="bi ${e.icon} fs-1"></i><h1 class="display-5 fw-bold mt-3">${e.title}</h1><p class="lead">${e.description}</p></div><div class="row justify-content-center"><div class="col-lg-10"><div class="card border-0 shadow-sm rounded-4 overflow-hidden"><div class="card-body p-4 p-lg-5"><div class="article-content">${e.content}</div><hr><a href="?page=home#edukasi-section" class="btn btn-outline-success rounded-pill"><i class="bi bi-arrow-left"></i> Kembali ke Edukasi</a></div></div></div></div></div>`; }
+    
+    // ==================== CART FUNCTIONS ====================
+    let cart = [];
+    function loadCart() { const saved = localStorage.getItem('lhuanfarm_cart'); if(saved) cart = JSON.parse(saved); updateCartUI(); }
+    function saveCart() { localStorage.setItem('lhuanfarm_cart', JSON.stringify(cart)); }
+    function updateCartUI() { const span = document.getElementById('cartCount'); if(span) span.innerText = cart.reduce((s,i)=>s+i.quantity,0); renderCartModal(); saveCart(); }
+    function renderCartModal() { const container = document.getElementById('cartItemsList'); if(!container) return; if(cart.length===0){ container.innerHTML='<p class="text-muted text-center py-4">Keranjang masih kosong</p>'; document.getElementById('cartTotalPrice').innerText='Rp 0'; return; } let html='<ul class="list-group list-group-flush">', total=0; cart.forEach((item,idx)=>{ const sub=item.price*item.quantity; total+=sub; html+=`<li class="list-group-item d-flex justify-content-between align-items-center"><div class="d-flex align-items-center gap-2"><img src="${item.img}" width="50" height="50" class="rounded" style="object-fit:cover"><div><strong>${item.name}</strong><br><small class="text-success">Rp ${item.price.toLocaleString()}</small><div class="d-flex align-items-center gap-2 mt-1"><button class="btn btn-sm btn-outline-secondary rounded-circle qty-decr" data-index="${idx}" style="width:28px;height:28px;padding:0;">-</button><span class="fw-semibold">${item.quantity}</span><button class="btn btn-sm btn-outline-secondary rounded-circle qty-incr" data-index="${idx}" style="width:28px;height:28px;padding:0;">+</button></div></div></div><div class="text-end"><span class="fw-bold">Rp ${sub.toLocaleString()}</span><br><button class="btn btn-sm btn-outline-danger mt-1 remove-item" data-index="${idx}"><i class="bi bi-trash3"></i> Hapus</button></div></li>`; }); html+='</ul>'; container.innerHTML=html; document.getElementById('cartTotalPrice').innerText=`Rp ${total.toLocaleString()}`; document.querySelectorAll('.remove-item').forEach(btn=>btn.addEventListener('click',()=>{ cart.splice(parseInt(btn.dataset.index),1); updateCartUI(); Swal.fire({title:'Dihapus!',text:'Produk dihapus dari keranjang',icon:'success',timer:1500,showConfirmButton:false}); })); document.querySelectorAll('.qty-decr').forEach(btn=>btn.addEventListener('click',()=>{ let idx=parseInt(btn.dataset.index); if(cart[idx].quantity>1) cart[idx].quantity--; else cart.splice(idx,1); updateCartUI(); })); document.querySelectorAll('.qty-incr').forEach(btn=>btn.addEventListener('click',()=>{ let idx=parseInt(btn.dataset.index); cart[idx].quantity++; updateCartUI(); })); }
+    function addToCart(name,price,img,qty=1){ const idx=cart.findIndex(i=>i.name===name); if(idx!==-1) cart[idx].quantity+=qty; else cart.push({name,price,img,quantity:qty}); updateCartUI(); Swal.fire({title:'Berhasil!',text:`${name} ditambahkan ke keranjang`,icon:'success',timer:1500,showConfirmButton:false,toast:true,position:'top-end'}); }
+    
+    // ==================== ROUTER ====================
+    let currentProduct = {};
+    const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+    const cartModalObj = new bootstrap.Modal(document.getElementById('cartModal'));
+    
+    function loadPage() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const page = urlParams.get('page') || 'home';
+        const beritaId = urlParams.get('id');
+        const kategoriCat = urlParams.get('cat');
+        const edukasiId = urlParams.get('id');
+        const main = document.getElementById('mainContent');
+        if(page === 'login') main.innerHTML = renderLoginPage();
+        else if(page === 'register') main.innerHTML = renderRegisterPage();
+        else if(page === 'profile') main.innerHTML = renderProfilePage();
+        else if(page === 'berita' && beritaId) main.innerHTML = renderBeritaPage(beritaId);
+        else if(page === 'kategori' && kategoriCat) main.innerHTML = renderKategoriPage(kategoriCat);
+        else if(page === 'edukasi') main.innerHTML = renderEdukasiPage(edukasiId || 'all');
+        else main.innerHTML = renderHomePage();
+        attachEventListeners();
+    }
+    
+    function attachEventListeners() {
+        document.querySelectorAll('.btn-buy-now').forEach(btn => { btn.removeEventListener('click', buyHandler); btn.addEventListener('click', buyHandler); });
+        document.querySelectorAll('.list-edukasi li').forEach(li => { li.removeEventListener('click', edukasiHandler); li.addEventListener('click', edukasiHandler); });
+        const loginForm = document.getElementById('loginForm');
+        if(loginForm) loginForm.addEventListener('submit', (e) => { e.preventDefault(); const email=document.getElementById('loginEmail').value, pass=document.getElementById('loginPassword').value; if(loginUser(email,pass)){ Swal.fire({title:'Login Berhasil!',text:`Selamat datang ${currentUser.name}`,icon:'success'}).then(()=>{ window.location.href='?page=home'; }); } else Swal.fire({title:'Gagal!',text:'Email atau password salah',icon:'error'}); });
+        const regForm = document.getElementById('registerForm');
+        if(regForm) regForm.addEventListener('submit', (e) => { e.preventDefault(); const name=document.getElementById('regName').value, email=document.getElementById('regEmail').value, pass=document.getElementById('regPassword').value, conf=document.getElementById('regConfirmPassword').value; if(pass !== conf) Swal.fire({title:'Gagal!',text:'Password tidak cocok',icon:'error'}); else if(pass.length<6) Swal.fire({title:'Gagal!',text:'Minimal 6 karakter',icon:'error'}); else if(registerUser(name,email,pass)){ Swal.fire({title:'Berhasil!',text:'Silakan login',icon:'success'}).then(()=>{ window.location.href='?page=login'; }); } });
+        const profileLogout = document.getElementById('profileLogoutBtn');
+        if(profileLogout) profileLogout.addEventListener('click', () => { new bootstrap.Modal(document.getElementById('logoutModal')).show(); });
+        const confirmLogout = document.getElementById('confirmLogoutBtn');
+        if(confirmLogout) confirmLogout.addEventListener('click', () => { clearUserSession(); bootstrap.Modal.getInstance(document.getElementById('logoutModal')).hide(); Swal.fire({title:'Logout Berhasil',text:'Anda telah keluar',icon:'success'}).then(()=>{ window.location.href='?page=home'; }); });
+        document.querySelectorAll('.nav-link, .footer-link').forEach(link => { link.addEventListener('click', function(e) { const href = this.getAttribute('href'); if(href && href.startsWith('?page=')){ e.preventDefault(); window.location.href = href; } }); });
+        document.querySelectorAll('.btn-outline-light-custom, .btn-custom-primary').forEach(btn => { btn.addEventListener('click', function(e) { const href = this.getAttribute('href'); if(href && href.includes('#')){ e.preventDefault(); const targetId = href.split('#')[1]; const target = document.getElementById(targetId); if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); });
+    }
+    function buyHandler(e) { const btn=e.currentTarget; currentProduct={name:btn.dataset.name,price:parseInt(btn.dataset.price),img:btn.dataset.img,quantity:1}; document.getElementById('modalProductImg').src=currentProduct.img; document.getElementById('modalProductName').innerText=currentProduct.name; document.getElementById('modalProductPrice').innerText=`Rp ${currentProduct.price.toLocaleString()}`; document.getElementById('productQuantity').innerText='1'; productModal.show(); }
+    function edukasiHandler(e) { const key=this.dataset.edukasi; if(key) window.location.href=`?page=edukasi&id=${key}`; }
+    
+    document.getElementById('decreaseQty')?.addEventListener('click',()=>{ if(currentProduct.quantity>1){ currentProduct.quantity--; document.getElementById('productQuantity').innerText=currentProduct.quantity; } });
+    document.getElementById('increaseQty')?.addEventListener('click',()=>{ currentProduct.quantity++; document.getElementById('productQuantity').innerText=currentProduct.quantity; });
+    document.getElementById('confirmAddToCart')?.addEventListener('click',()=>{ addToCart(currentProduct.name,currentProduct.price,currentProduct.img,currentProduct.quantity); productModal.hide(); });
+    document.getElementById('checkoutBtn')?.addEventListener('click',()=>{ if(cart.length===0) Swal.fire({title:'Keranjang Kosong',text:'Silakan tambahkan produk terlebih dahulu',icon:'warning'}); else{ const total=cart.reduce((s,i)=>s+(i.price*i.quantity),0); Swal.fire({title:'Checkout Berhasil!',html:`Terima kasih telah berbelanja!<br><strong>Total: Rp ${total.toLocaleString()}</strong><br>Pesanan akan segera diproses.`,icon:'success',confirmButtonColor:'#4caf50'}); cart=[]; updateCartUI(); cartModalObj.hide(); } });
+    
+    window.addEventListener('popstate',()=>loadPage());
+    loadCart();
+    loadUserSession();
+    loadPage();
+</script>
+</body>
+</html>
